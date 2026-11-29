@@ -52,18 +52,19 @@ Crucially, this map does not summarize away individual voices. Users can click a
 * timestamp
 * cluster affiliation
 
-Instead of simply replacing comments with AI summaries, this approach makes the *structure* of the comments visible.
+Here's what the same comment section looks like in two views. The traditional list view on the left shows comments in sequence, while the map view on the right lets readers see all the comments at once.
+{: #comment-view-comparison }
 
-By allowing users to explore both individual comments and broader patterns, the prototype offers one way to study how different forms of comment presentation may shape what people infer from online discussions.
-
-<figure class="deployment-figure case-figure">
-  <img src="/assets/image/social-media-comment/comment_list_view.png" alt="Comments displayed in a vertical list" loading="lazy">
-  <figcaption class="deployment-caption">Comment list view</figcaption>
-</figure>
-<figure class="deployment-figure case-figure">
-  <img src="/assets/image/social-media-comment/comment_map_view.png" alt="Comments displayed as points on an interactive map" loading="lazy">
-  <figcaption class="deployment-caption">Comment map view</figcaption>
-</figure>
+<div class="figure-grid comment-view-grid">
+  <figure class="deployment-figure case-figure">
+    <img src="/assets/image/social-media-comment/comment_list_view.png" alt="Comments displayed in a vertical list" loading="lazy">
+    <figcaption class="deployment-caption">Traditional list view</figcaption>
+  </figure>
+  <figure class="deployment-figure case-figure">
+    <img src="/assets/image/social-media-comment/comment_map_view.png" alt="Comments displayed as points on an interactive map" loading="lazy">
+    <figcaption class="deployment-caption">Comment map view</figcaption>
+  </figure>
+</div>
 
 ---
 
@@ -113,7 +114,7 @@ From a research perspective, the map can serve as a testbed for studying how com
 
 From a product perspective, it raises design questions: Could alternative representations reduce misperception and polarization? Could visible distribution maps improve deliberative quality? How might platforms expose diversity without suppressing engagement?
 
-From a policy perspective, transparency in how comment spaces are ranked and represented could be part of broader conversations about algorithmic accountability.
+From a platform governance perspective, transparency in how comment spaces are ranked and represented could be part of broader conversations about algorithmic accountability.
 
 ---
 

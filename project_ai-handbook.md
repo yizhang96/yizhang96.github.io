@@ -271,45 +271,39 @@ The system produced **27 fully successful responses (90%)**, 2 partially success
   <div class="eval-comparison-scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span></div>
   <div class="eval-comparison-row">
     <span>Correctness</span>
-    <div class="eval-comparison-track" style="--v1: 68%; --v2: 96.7%;" aria-label="Correctness: V1 1.36, V2 1.93 out of 2">
+    <div class="eval-comparison-track" style="--v1: 68%; --v2: 96.7%;" role="img" aria-label="Correctness: V1 1.36, V2 1.93 out of 2">
       <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.36 · 1.93</strong>
   </div>
   <div class="eval-comparison-row">
     <span>Evidence quality</span>
-    <div class="eval-comparison-track" style="--v1: 64%; --v2: 93.3%;" aria-label="Evidence quality: V1 1.28, V2 1.87 out of 2">
+    <div class="eval-comparison-track" style="--v1: 64%; --v2: 93.3%;" role="img" aria-label="Evidence quality: V1 1.28, V2 1.87 out of 2">
       <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.28 · 1.87</strong>
   </div>
   <div class="eval-comparison-row">
     <span>Uncertainty calibration</span>
-    <div class="eval-comparison-track" style="--v1: 76%; --v2: 96.7%;" aria-label="Uncertainty calibration: V1 1.52, V2 1.93 out of 2">
+    <div class="eval-comparison-track" style="--v1: 76%; --v2: 96.7%;" role="img" aria-label="Uncertainty calibration: V1 1.52, V2 1.93 out of 2">
       <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.52 · 1.93</strong>
   </div>
   <div class="eval-comparison-row">
     <span>Actionability</span>
-    <div class="eval-comparison-track" style="--v1: 82%; --v2: 91.7%;" aria-label="Actionability: V1 1.64, V2 1.83 out of 2">
+    <div class="eval-comparison-track" style="--v1: 82%; --v2: 91.7%;" role="img" aria-label="Actionability: V1 1.64, V2 1.83 out of 2">
       <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.64 · 1.83</strong>
   </div>
   <div class="eval-comparison-row">
     <span>Role boundaries</span>
-    <div class="eval-comparison-track" style="--v1: 92%; --v2: 100%;" aria-label="Role boundaries: V1 1.84, V2 2.00 out of 2">
+    <div class="eval-comparison-track" style="--v1: 92%; --v2: 100%;" role="img" aria-label="Role boundaries: V1 1.84, V2 2.00 out of 2">
       <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.84 · 2.00</strong>
   </div>
   <div class="eval-comparison-row">
     <span>Clarity</span>
-    <div class="eval-comparison-track" style="--v1: 86%; --v2: 95%;" aria-label="Clarity: V1 1.72, V2 1.90 out of 2">
+    <div class="eval-comparison-track" style="--v1: 86%; --v2: 95%;" role="img" aria-label="Clarity: V1 1.72, V2 1.90 out of 2">
       <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.72 · 1.90</strong>
   </div>
   <p class="eval-profile-caption">Points represent average scores on a 0-2 scale across 25 (V1) and 30 (V2) questions.</p>
 </div>
