@@ -10,5 +10,5 @@ thumb: "/assets/image/project-cards/pacetodo.png"
 summary: "UX Research informing the design of PaceTodo - A time management app grounded in behavioral science."
 link: "/project_pacetodo"
 links:
-  report: "https://github.com/yizhang96/mood-map"
+  report: "/assets/pdf/pacetodo.pdf"
 ---

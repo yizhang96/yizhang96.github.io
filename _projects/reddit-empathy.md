@@ -3,11 +3,11 @@ layout: default
 title: "How does empathic support unfold in Reddit conversations?"
 type: "research"
 year: 2026
-tags: ["Empathy", "Social Support", "LLM", "NLP"]
-status: "In progress"
-status_color: "#f59e0b"   # orange
+month: "06"
+tags: ["Empathy", "Social Support", "NLP", "Computational Social Science"]
+status: "Ongoing"
 thumb: "/assets/image/reddit-empathy/support-flow-sankey.png"
-summary: "How do people seek and receive support online? This project uses Reddit conversations to examine whether commenters adapt their responses to what posters are asking for, and whether better-matched support leads to more positive replies from the original poster."
+summary: "An analysis of Reddit conversations testing whether replies match the kind of support people seek and how they respond when they do."
 link: "/projects/reddit-empathy/"
 links:
   report: "/assets/pdf/reddit-empathy-report.pdf"

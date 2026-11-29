@@ -1,4 +1,139 @@
+/* ----- PUBLICATIONS ----- */
+.publication-divider {
+  margin: 12px 0 18px;
+  border: 0;
+  border-top: 1px solid #d9d9d9;
+}
+
+.publication-section h2 {
+  margin: 0 0 3px;
+  color: #454545;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.publication-entry {
+  padding: 12px 0;
+}
+
+.publication-entry + .publication-entry {
+  margin-top: 1px;
+}
+
+.publication-citation {
+  display: grid;
+  row-gap: 3px;
+}
+
+.publication-citation h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.publication-authors,
+.publication-detail {
+  line-height: 1.4;
+}
+
+.publication-authors p,
+.publication-detail p {
+  margin: 0;
+}
+
+.publication-detail {
+  color: #595959;
+}
+
+.publication-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 0 -4px;
+}
+
+.publication-links a {
+  display: inline-grid;
+  width: 1.5em;
+  height: 1.5em;
+  place-items: center;
+  border-radius: 3px;
+}
+
+.publication-links a:hover {
+  background-color: #f3f6f7;
+}
+
+.publication-links img {
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  border-radius: 0;
+  object-fit: contain;
+}
+
 /* ----- GRID LAYOUT ----- */
+.project-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .9rem;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.project-filters button {
+  padding: .5rem 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #515151;
+  font: inherit;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-filters button[aria-pressed="true"] {
+  border-bottom-color: #6a9fb5;
+  color: #315b6d;
+  font-weight: 700;
+}
+
+.project-filters button:hover {
+  color: #315b6d;
+}
+
+.project-filters button:focus-visible {
+  outline: 2px solid #36586a;
+  outline-offset: 2px;
+}
+
+.project-count {
+  margin: .7rem 0 .5rem;
+  color: #565d62;
+}
+
+.project-count,
+.card-summary {
+  font-size: .88rem;
+}
+
+.projects-grid.project-index {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  margin-top: 0;
+}
+
+.project-index .tag-pill {
+  white-space: normal;
+}
+
+.card-body > .status-pill {
+  position: static;
+  display: inline-block;
+  margin-bottom: .35rem;
+}
+
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -31,6 +166,7 @@
     background: #f6f7f9;
     overflow: hidden;
   }
+
   
   /* Status pill overlay */
   .status-pill {
@@ -61,6 +197,10 @@
     object-fit: cover;
     display: block;
   }
+
+  .card-media img.thumb-align-left {
+    object-position: left center;
+  }
   
   .card-body {
     padding: 14px 16px 16px;
@@ -75,7 +215,6 @@
   .card-summary {
     margin: 0 0 10px;
     color: #444;
-    font-size: 0.88rem;     /* ↓ slightly smaller text */
     line-height: 1.45;      /* keeps readability */
   }
   

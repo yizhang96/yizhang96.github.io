@@ -6,7 +6,7 @@ tags: ["Empathy", "Prosocial behavior", "Pavlovian conditioning"]
 status: "Published (2025)"
 status_color: "#194fa7"   # bright blue
 thumb: "/assets/image/project-cards/empathy.png"   # optional
-summary: "Humans value the welfare of other humans, but how is this valuation developed in the first place? We found that people can learn to empathize with others through Pavlovian conditioning - linking others’ mental states with their own rewards."
+summary: "Experiments show that linking someone else’s happiness to our own rewards can increase empathy and helping behavior."
 links:
   paper: "https://osf.io/preprints/psyarxiv/xdwpq_v4"
   osf: "https://osf.io/58wsu"

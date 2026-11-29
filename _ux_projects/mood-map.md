@@ -2,8 +2,9 @@
 title: "Mood Map"
 type: "UX Research"
 year: 2025
+month: "08"
 order: 2
-tags: ["UX Research", "UX Design", "React", "Typescript", "SQL"]
+tags: ["UX Research", "UX Design", "React", "TypeScript", "SQL"]
 status: "Completed"
 status_color: "#10b981"   # green
 thumb: "/assets/image/project-cards/mood-map.png"

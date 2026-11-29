@@ -1,17 +1,9 @@
 ---
-layout: page
-title: AI & UX projects
-nav_order: 3
+layout: default
+title: Projects
 ---
 
-<div>
-Selected projects applying behavioral science, UX research, data analysis, and AI prototyping to design tools for reflection, learning, social understanding, and decision-making.
-</div>
-
-{%- assign items = site.ux_projects | sort: "order" -%}
-
-<div class="projects-grid" id="uxProjectsGrid">
-  {%- for p in items -%}
-    {%- include project-card.html p=p -%}
-  {%- endfor -%}
+<div class="page">
+  <h1 class="page-title">Projects</h1>
+  <p>Find this work in the <a href="{{ '/projects/' | relative_url }}">Projects index</a>.</p>
 </div>

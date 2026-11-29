@@ -2,10 +2,10 @@
 title: "Social Media Comment Map"
 type: "Data Science"
 year: 2026
+month: "02"
 order: 2
-tags: ["Computational Social Science", "NLP", "Social Media", "Python", "Typescript"]
+tags: ["Computational Social Science", "NLP", "Social Media", "Python", "TypeScript"]
 status: "Ongoing"
-status_color: "#f59e0b"   # orange
 thumb: "/assets/image/project-cards/social-media-comment.png"
 summary: "An interactive prototype for understanding social media comment dynamics"
 link: "/project_social-media-comment"

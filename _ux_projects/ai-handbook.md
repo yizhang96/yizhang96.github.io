@@ -2,10 +2,10 @@
 title: "AI Handbook Assistant"
 type: "AI Product Design"
 year: 2026
+month: "02"
 order: 0
-tags: ["AI Evaluation", "UX Research", "RAG", "Eembeddings", "Typescript"]
+tags: ["AI Evaluation", "UX Research", "RAG", "Embeddings", "TypeScript"]
 status: "Ongoing"
-status_color: "#f59e0b"   # orange
 thumb: "/assets/image/ai-handbook/rag_design.png"
 summary: "An AI chatbot that helps PhD students navigate complex handbook policies, while maintaining transparency and trust."
 link: "/project_ai-handbook"

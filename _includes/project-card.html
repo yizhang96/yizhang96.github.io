@@ -1,20 +1,22 @@
-<article class="project-card" data-category="{{ p.category | escape }}">
+<article class="project-card" data-category="{{ p.category | escape }}"{% if include.themes %} data-themes="{{ include.themes | strip | escape }}"{% endif %}>
+    {% capture status_badge %}
+      {% if p.status %}
+        {% assign status_color = p.status_color | default: '#3b82f6' %}
+        {% if p.status == 'Ongoing' %}{% assign status_color = '#f59e0b' %}{% endif %}
+        <span class="status-pill" style="--status-color: {{ status_color }}">{{ p.status | escape }}</span>
+      {% endif %}
+    {% endcapture %}
+    {% if p.thumb %}
     <div class="card-media">
-        {% if p.thumb %}
-          <img src="{{ p.thumb | relative_url }}" alt="{{ p.title | escape }}" loading="lazy">
-        {% else %}
-          <div class="placeholder" aria-hidden="true"></div>
-        {% endif %}
-      
-        {% if p.status %}
-          <div class="status-pill"
-               style="--status-color: {{ p.status_color | default: '#3b82f6' }}">
-            {{ p.status }}
-          </div>
-        {% endif %}
+        <img src="{{ p.thumb | relative_url }}" alt="{{ p.thumb_alt | default: p.title | escape }}" loading="lazy"{% if p.thumb_align == 'left' %} class="thumb-align-left"{% endif %}>
+        {{ status_badge }}
       </div>
+    {% endif %}
   
     <div class="card-body">
+      {% unless p.thumb %}
+        {{ status_badge }}
+      {% endunless %}
         <h3 class="card-title">
             {% if p.link %}
               <a href="{{ p.link | relative_url }}" class="card-title-link">{{ p.title }}</a>
@@ -33,6 +35,9 @@
       {% endif %}
   
       <div class="card-links">
+        {% if p.links.article %}
+          <a class="btn-link" href="{{ p.links.article }}" target="_blank" rel="noopener">Read analysis</a>
+        {% endif %}
         {% if p.links.paper %}
           <a class="btn-link" href="{{ p.links.paper }}" target="_blank" rel="noopener">Paper</a>
         {% endif %}
@@ -59,12 +64,9 @@
         {% endif %}
       </div>
   
-      <div class="card-meta">
-        {% if p.category %}<span class="badge">{{ p.category }}</span>{% endif %}
-        <!--{% if p.year %}<span class="dot"></span><span class="muted">{{ p.year }}</span>{% endif %}
-      -->
-        
-    </div>
+      {% if p.category %}
+        <div class="card-meta"><span class="badge">{{ p.category }}</span></div>
+      {% endif %}
     </div>
   </article>
   
