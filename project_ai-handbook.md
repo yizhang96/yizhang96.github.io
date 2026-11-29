@@ -24,9 +24,9 @@ title: AI Handbook Assistant
 
 **Problem:** PhD students often struggle to interpret complex degree policies and find the current handbook insufficient for quickly answering situation-specific questions.
 
-**Solution:** I built a RAG-based AI Handbook Assistant that answers students' questions about program requirements with concrete suggestions and citations. I also developed an evaluation workflow based on diagnostic and held-out policy questions.
+**Solution:** I built a RAG-based AI Handbook Assistant that answers students' questions about program requirements with source-grounded suggestions and citations. I also developed an evaluation workflow to test the product on real-world policy questions.
 
-**Outcomes:** Early evaluation identified retrieval and evidence grounding as the main bottlenecks. After redesigning the system, 27 of 30 responses were fully successful in a held-out evaluation, representing a **90% fully successful response rate**.
+**Outcomes:** Early evaluation identified retrieval and evidence grounding as the main bottlenecks. After redesigning the system, **27 of 30 (90%)** responses were fully successful in a held-out evaluation.
 
 ---
 
@@ -174,7 +174,7 @@ The system parses the handbook into sections and smaller searchable units. When 
 ## Evaluation and iteration
 
 ### Evaluation rubric
-To evaluate performance, I created an evaluation set including questions that frequently come up in past conversations, including questions about qualifying exam and dissertation requirements, course offering, program extension, and international student enrollment rules. I also included boundary cases where the Handbook does not give a clear answer, to test whether the AI would appropriately direct students to department staff instead of giving an overly confident response.
+To evaluate performance, I created an evaluation set including questions that frequently come up in past conversations, including questions about qualifying exam and dissertation requirements, course offering, program extension, and international student enrollment rules. I also included boundary cases, where the Handbook does not give a clear answer, to test whether the AI would appropriately direct students to department staff instead of giving an overly confident response.
 
 Each question-response pair was evaluated based on a **six-dimension rubric**, with each dimension scored on a 0-2 scale:
 
@@ -185,15 +185,15 @@ Each question-response pair was evaluated based on a **six-dimension rubric**, w
   </div>
   <div class="case-snapshot-card">
     <h3>Citation quality</h3>
-    <p>Are the answer claims traceable to relevant handbook passages?</p>
+    <p>Do the generated citations point to the relevant handbook passages?</p>
   </div>
   <div class="case-snapshot-card">
     <h3>Uncertainty calibration</h3>
-    <p>Does the assistant acknowledge uncertainty when the evidence is weak, incomplete, or missing?</p>
+    <p>Does the assistant acknowledge uncertainty when the evidence is incomplete or missing?</p>
   </div>
   <div class="case-snapshot-card">
     <h3>Actionability</h3>
-    <p>Does it recommend a useful next step or the right person to contact?</p>
+    <p>Does the response recommend a useful next step or the right person to contact?</p>
   </div>
   <div class="case-snapshot-card">
     <h3>Role boundary</h3>
@@ -201,17 +201,19 @@ Each question-response pair was evaluated based on a **six-dimension rubric**, w
   </div>
   <div class="case-snapshot-card">
     <h3>Clarity & readability</h3>
-    <p>Is the answer concise, structured, and easy for students to understand?</p>
+    <p>Is the response concise, structured, and easy for students to understand?</p>
   </div>
 </div>
 
 Scores on these dimensions were then synthesized into a final pass, partial, or fail judgment, with some dimensions carrying more weight than others. Incorrect conclusions or unsupported claims resulted in failure even when an answer was otherwise clear or useful.
 
-### Round 1: Identifying the main failure
+The Handbook Assistant was evaluated and improved through two rounds of iteration.
 
-In the first evaluation round, the Handbook Assistant produced **13 passing**, **4 partially acceptable**, and **8 failed** answers. The assistant performed best on role boundaries, clarity, and actionability, but struggled most with answer correctness and evidence quality.
+### Round 1: Identifying failure modes
 
-Further review showed that most failures occurred during retrieval. When the correct evidence was retrieved, the assistant usually produced a useful and appropriately bounded answer. When retrieval was incomplete, it could produce plausible but misleading guidance.
+In the first evaluation round with 25 test questions, the Handbook Assistant produced **13 passing**, **4 partially acceptable**, and **8 failed** answers. The assistant performed best on role boundaries, clarity, and actionability, but struggled most with answer correctness and evidence quality.
+
+Further review showed that most failures occurred during retrieval--i.e., failing to find the most relevant Handbook sections. When the correct sections were retrieved, the language model was usually able to produce good-quality answers.
 
 <table class="case-table eval-failure-table">
   <thead>
@@ -247,75 +249,69 @@ Further review showed that most failures occurred during retrieval. When the cor
 
 ### Round 2: Targeted improvements
 
-Based on these findings, I developed a second version that normalized informal queries, added customized retrieval rules, and refined the answer-generation prompt.
+Based on these findings, I made several changes to the design of the system, including:
+- Standardizing informal inquiry languages (e.g., converting "quals" to "qualifying exam").
+- Modifying retrieval logic (e.g., using a hybrid retrieval approach that combines keyword matching and semantic embedding and identifying dependent handbook sections during retrieval).
+- Refining system prompts to add guardrails (e.g., dropping irrelevant sections before generating answers).
 
-When evaluated on the same 25 diagnostic questions, passing answers increased from **13 to 17**, while failures decreased from **8 to 3**. Correctness and evidence quality improved, although retrieval remained the primary source of error.
-
-### Final system redesign
-
-I then rebuilt the retrieval workflow to combine multiple keyword and semantic signals, account for relationships between handbook sections, and more carefully control which sources shaped the final answer.
-
-An automated evaluation on an expanded set of 56 development questions found all essential handbook sections for **52 questions**. The generated answers retained the essential evidence for **51 questions**. Because these development answers were not manually scored on the six-dimension rubric, I used a separate held-out set to evaluate the final system's end-to-end answer quality.
+This improved version of the Handbook Assistant was able to retrieve the relevant sections with over 90% accuracy (52/56).
 
 ### Final held-out evaluation
 
-I evaluated the final system on **30 naturally occurring student questions** that were kept separate from development. Each response was manually scored on correctness, evidence quality, uncertainty calibration, actionability, role boundaries, and clarity.
+I evaluated the final system on **30 held-out test questions**. Each response was manually scored on correctness, evidence quality, uncertainty calibration, actionability, role boundaries, and clarity.
 
-The system produced **27 fully successful responses (90%)**, **2 partially successful responses**, and **1 unsuccessful response**. It received full marks for role boundaries and scored **96.7% on correctness and uncertainty calibration**. Actionability was the lowest-scoring dimension at **91.7%**, reflecting several answers that were correct but could have offered more precise next steps.
-
-The remaining weaknesses were narrow and interpretable. The unsuccessful response confused two similar degree pathways, while the partially successful responses omitted or understated important procedural details.
+The system produced **27 fully successful responses (90%)**, 2 partially successful responses, and 1 unsuccessful response. It received full marks for role boundaries and scored **96.7%** on correctness and uncertainty calibration. Actionability was the lowest-scoring dimension at **91.7%**, due to several answers that were correct but could have offered more precise next steps.
 
 <div class="eval-comparison">
   <h3>Six-dimension scores across evaluation stages</h3>
   <div class="eval-comparison-legend" aria-label="Evaluation stage legend">
-    <span><i class="round-one"></i>Round 1 diagnostic</span>
-    <span><i class="round-two"></i>Round 2 V2.5 diagnostic</span>
-    <span><i class="final-round"></i>Final held-out</span>
+    <span><i class="round-one"></i>V1 (initial evaluation)</span>
+    <span><i class="final-round"></i>V2 (final held-out evaluation)</span>
   </div>
   <div class="eval-comparison-scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span></div>
   <div class="eval-comparison-row">
     <span>Correctness</span>
-    <div class="eval-comparison-track" aria-label="Correctness: Round 1 1.36, Round 2 1.56, final held-out 1.93 out of 2">
-      <i class="eval-dot round-one" style="--x: 68%;"></i><i class="eval-dot round-two" style="--x: 78%;"></i><i class="eval-dot final-round" style="--x: 96.7%;"></i>
+    <div class="eval-comparison-track" style="--v1: 68%; --v2: 96.7%;" aria-label="Correctness: V1 1.36, V2 1.93 out of 2">
+      <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.36 · 1.56 · 1.93</strong>
+    <strong>1.36 · 1.93</strong>
   </div>
   <div class="eval-comparison-row">
     <span>Evidence quality</span>
-    <div class="eval-comparison-track" aria-label="Evidence quality: Round 1 1.28, Round 2 1.60, final held-out 1.87 out of 2">
-      <i class="eval-dot round-one" style="--x: 64%;"></i><i class="eval-dot round-two" style="--x: 80%;"></i><i class="eval-dot final-round" style="--x: 93.3%;"></i>
+    <div class="eval-comparison-track" style="--v1: 64%; --v2: 93.3%;" aria-label="Evidence quality: V1 1.28, V2 1.87 out of 2">
+      <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.28 · 1.60 · 1.87</strong>
+    <strong>1.28 · 1.87</strong>
   </div>
   <div class="eval-comparison-row">
     <span>Uncertainty calibration</span>
-    <div class="eval-comparison-track" aria-label="Uncertainty calibration: Round 1 1.52, Round 2 1.72, final held-out 1.93 out of 2">
-      <i class="eval-dot round-one" style="--x: 76%;"></i><i class="eval-dot round-two" style="--x: 86%;"></i><i class="eval-dot final-round" style="--x: 96.7%;"></i>
+    <div class="eval-comparison-track" style="--v1: 76%; --v2: 96.7%;" aria-label="Uncertainty calibration: V1 1.52, V2 1.93 out of 2">
+      <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.52 · 1.72 · 1.93</strong>
+    <strong>1.52 · 1.93</strong>
   </div>
   <div class="eval-comparison-row">
     <span>Actionability</span>
-    <div class="eval-comparison-track" aria-label="Actionability: Round 1 1.64, Round 2 1.80, final held-out 1.83 out of 2">
-      <i class="eval-dot round-one" style="--x: 82%;"></i><i class="eval-dot round-two" style="--x: 90%;"></i><i class="eval-dot final-round" style="--x: 91.7%;"></i>
+    <div class="eval-comparison-track" style="--v1: 82%; --v2: 91.7%;" aria-label="Actionability: V1 1.64, V2 1.83 out of 2">
+      <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.64 · 1.80 · 1.83</strong>
+    <strong>1.64 · 1.83</strong>
   </div>
   <div class="eval-comparison-row">
     <span>Role boundaries</span>
-    <div class="eval-comparison-track" aria-label="Role boundaries: Round 1 1.84, Round 2 2.00, final held-out 2.00 out of 2">
-      <i class="eval-dot round-one" style="--x: 92%;"></i><i class="eval-dot round-two" style="--x: 100%;"></i><i class="eval-dot final-round" style="--x: 100%;"></i>
+    <div class="eval-comparison-track" style="--v1: 92%; --v2: 100%;" aria-label="Role boundaries: V1 1.84, V2 2.00 out of 2">
+      <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.84 · 2.00 · 2.00</strong>
+    <strong>1.84 · 2.00</strong>
   </div>
   <div class="eval-comparison-row">
     <span>Clarity</span>
-    <div class="eval-comparison-track" aria-label="Clarity: Round 1 1.72, Round 2 1.84, final held-out 1.90 out of 2">
-      <i class="eval-dot round-one" style="--x: 86%;"></i><i class="eval-dot round-two" style="--x: 92%;"></i><i class="eval-dot final-round" style="--x: 95%;"></i>
+    <div class="eval-comparison-track" style="--v1: 86%; --v2: 95%;" aria-label="Clarity: V1 1.72, V2 1.90 out of 2">
+      <i class="eval-dot round-one" aria-hidden="true"></i><i class="eval-dot final-round" aria-hidden="true"></i>
     </div>
-    <strong>1.72 · 1.84 · 1.90</strong>
+    <strong>1.72 · 1.90</strong>
   </div>
-  <p class="eval-profile-caption">Average scores on a 0-2 scale. Rounds 1 and 2 evaluated different system versions on the same 25-question diagnostic set. The final system was evaluated on a separate set of 30 held-out questions; it was not manually rescored on the development set.</p>
+  <p class="eval-profile-caption">Points represent average scores on a 0-2 scale across 25 (V1) and 30 (V2) questions.</p>
 </div>
 
 
@@ -323,13 +319,17 @@ The remaining weaknesses were narrow and interpretable. The unsuccessful respons
 
 ## Summary & next steps
 
-What can we take away from this project? In high-stakes advising, a helpful answer is not enough. The system must retrieve the right evidence, communicate uncertainty, and maintain clear boundaries around what still requires human judgment. Through repeated evaluation and redesign, the project progressed from an initial chatbot prototype to a validated single-question assistant with strong performance on held-out cases.
+What can we take away from this project? In high-stakes advising, a helpful answer is not enough. The system must retrieve the right evidence, communicate uncertainty, and maintain clear boundaries around what still requires human judgment. Through repeated evaluation and redesign, the project progressed from an initial chatbot prototype to a validated single-question assistant with good performance on held-out cases. Next steps include:
 
 **Gather student feedback:** Study whether students find the answers, citations, and escalation guidance useful in realistic advising situations.
 
 **Collaborate with department administration:** Work with USC Psychology administrative staff to review policy interpretations and explore broader student use after further validation.
 
 **Explore future interactions:** Treat conversational follow-up and memory features as a new project phase with a separate test set and evaluation framework.
+
+
+---
+
 
 ## Resources
 

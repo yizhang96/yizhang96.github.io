@@ -672,15 +672,12 @@
 }
 
 .eval-comparison .round-one {
-  background: #8b9894;
-}
-
-.eval-comparison .round-two {
-  background: #d08b3e;
+  border: 2px solid #a15a22;
+  background: #fff;
 }
 
 .eval-comparison .final-round {
-  background: #4f887d;
+  background: #17665b;
 }
 
 .eval-comparison-scale {
@@ -727,7 +724,7 @@
 
 .eval-comparison-track::before {
   position: absolute;
-  top: 15px;
+  top: 50%;
   right: 0;
   left: 0;
   height: 1px;
@@ -735,25 +732,30 @@
   content: "";
 }
 
-.eval-dot {
+.eval-comparison-track::after {
+  position: absolute;
+  top: 50%;
+  left: min(var(--v1), var(--v2));
+  width: calc(max(var(--v1), var(--v2)) - min(var(--v1), var(--v2)));
+  height: 2px;
+  background: #7a8581;
+  transform: translateY(-50%);
+  content: "";
+}
+
+.eval-comparison-track .eval-dot {
   position: absolute;
   z-index: 1;
-  left: clamp(5px, var(--x), calc(100% - 5px));
-  border: 1px solid rgba(255,255,255,.9);
-  box-shadow: 0 0 0 1px rgba(38,53,49,.12);
-  transform: translateX(-50%);
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 
 .eval-dot.round-one {
-  top: 1px;
-}
-
-.eval-dot.round-two {
-  top: 11px;
+  left: var(--v1);
 }
 
 .eval-dot.final-round {
-  top: 21px;
+  left: var(--v2);
 }
 
 .handbook-demo {
